@@ -1,769 +1,407 @@
+
 <!DOCTYPE html>
 <html lang="it">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CreditoEuropa - Contatti</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <style>
-        :root {
-            --bg-color: #0f0f13;
-            --card-color: #1a1a24;
-            --text-color: #ffffff;
-            --accent-color: #008c45;
-            --sub-text: #9ca3af;
-            --verified-color: #20aaee;
-            --red-color: #cd212a;
-            --yellow: #ffcc00;
-        }
+<title>CreditoEuropa | Finanziamenti</title>
 
-        * {
-            box-sizing: border-box;
-        }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        html, body {
-            margin: 0;
-            padding: 0;
-            min-height: 100%;
-        }
+body {
+    background: #ffffff;
+    color: #080808;
+    font-family: Arial, Helvetica, sans-serif;
+}
 
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            padding: 50px 20px 40px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            min-height: 100vh;
-            position: relative;
-        }
+.container {
+    width: 100%;
+    max-width: 757px;
+    min-height: 698px;
+    margin: auto;
+    padding: 44px 25px 20px;
+}
 
-        /* =========================
-           INDICATION TROIS POINTS
-        ========================= */
+/* PROFILO */
 
-        .top-tiktok-hint {
-            display: none;
-            position: absolute;
-            top: 5px;
-            right: 15px;
-            z-index: 100;
-            text-align: center;
-            animation: hintAppear 0.7s ease;
-        }
+.profile {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
 
-        .top-tiktok-hint.show {
-            display: block;
-        }
+.profile-info {
+    flex: 1;
+    min-width: 0;
+}
 
-        .top-hint-text {
-            color: var(--yellow);
-            font-size: 12px;
-            font-weight: 800;
-            text-shadow: 0 2px 5px rgba(0,0,0,0.7);
-            white-space: nowrap;
-        }
+.profile-name {
+    font-size: 31px;
+    font-weight: 700;
+    line-height: 1.2;
+}
 
-        .top-dots {
-            display: inline-block;
-            color: #ffffff;
-            background: #292936;
-            border: 1px solid rgba(255,255,255,0.2);
-            border-radius: 7px;
-            padding: 2px 8px;
-            margin-left: 3px;
-            letter-spacing: 2px;
-        }
+.username {
+    color: #888;
+    font-size: 24px;
+    margin-top: 6px;
+}
 
-        /* Grande flèche vers les trois points */
-        .top-arrow {
-            font-size: 45px;
-            line-height: 40px;
-            color: var(--yellow);
-            font-weight: 900;
-            display: block;
-            animation: topArrowBounce 0.8s infinite alternate;
-            filter: drop-shadow(0 3px 6px rgba(255,204,0,0.5));
-        }
+/* DRAPEAU ITALIEN CIRCULAIRE */
 
-        @keyframes topArrowBounce {
-            from {
-                transform: translateY(4px);
-            }
-            to {
-                transform: translateY(-5px);
-            }
-        }
+.profile-picture {
+    width: 194px;
+    height: 194px;
+    min-width: 194px;
+    border-radius: 50%;
+    border: 1px solid #ddd;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+}
 
-        @keyframes hintAppear {
-            from {
-                opacity: 0;
-                transform: translateY(-10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
+.italian-flag {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    overflow: hidden;
+    display: flex;
+    border: 3px solid #e5e5e5;
+}
 
-        /* =========================
-           AVATAR
-        ========================= */
+.italian-flag span {
+    width: 33.3333%;
+    height: 100%;
+}
 
-        .flag-avatar {
-            width: 100px;
-            height: 100px;
-            border-radius: 50%;
-            overflow: hidden;
-            display: flex;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
-            border: 3px solid #2a2a3a;
-            margin-bottom: 20px;
-            transition: transform 0.3s ease;
-        }
+.flag-green {
+    background: #009246;
+}
 
-        .flag-avatar:hover {
-            transform: rotate(5deg) scale(1.05);
-        }
+.flag-white {
+    background: #ffffff;
+}
 
-        .flag-green {
-            width: 33.33%;
-            background-color: #008c45;
-        }
+.flag-red {
+    background: #ce2b37;
+}
 
-        .flag-white {
-            width: 33.33%;
-            background-color: #f4f5f0;
-        }
+/* STATISTIQUES */
 
-        .flag-red {
-            width: 33.33%;
-            background-color: #cd212a;
-        }
+.statistics {
+    display: flex;
+    gap: 28px;
+    margin-top: 28px;
+    align-items: center;
+    flex-wrap: wrap;
+}
 
-        /* =========================
-           NOM
-        ========================= */
+.stat strong {
+    display: block;
+    font-size: 33px;
+    font-weight: 700;
+    white-space: nowrap;
+}
 
-        .name-container {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            margin-bottom: 8px;
-        }
+.stat span {
+    display: block;
+    font-size: 23px;
+    color: #888;
+    margin-top: 2px;
+}
 
-        h1 {
-            font-size: 22px;
-            font-weight: 700;
-            margin: 0;
-            letter-spacing: -0.5px;
-        }
+/* BOUTON MESSAGE */
 
-        .verified-badge {
-            width: 20px;
-            height: 20px;
-            fill: var(--verified-color);
-            display: inline-block;
-            flex-shrink: 0;
-        }
+.message-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 280px;
+    height: 79px;
+    border-radius: 50px;
+    background: #f0f0f0;
+    color: #000;
+    font-size: 29px;
+    font-weight: 500;
+    text-decoration: none;
+    margin: 34px 0 0 3px;
+}
 
-        /* =========================
-           TAG
-        ========================= */
+/* CONTENU PRINCIPAL */
 
-        .tag {
-            background: rgba(0, 140, 69, 0.15);
-            color: #34d399;
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: 600;
-            margin-bottom: 12px;
-            text-transform: uppercase;
-            border: 1px solid rgba(52, 211, 153, 0.2);
-        }
+.content {
+    text-align: left;
+    padding: 0 10px;
+}
 
-        /* =========================
-           DESCRIPTION
-        ========================= */
+.headline {
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1.15;
+    margin-top: 4px;
+    text-transform: uppercase;
+}
 
-        p {
-            font-size: 14px;
-            color: var(--sub-text);
-            margin: 0 0 25px;
-            text-align: center;
-            max-width: 320px;
-            line-height: 1.5;
-        }
+.audience {
+    font-size: 31px;
+    font-weight: 800;
+    margin-top: 36px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
 
-        /* =========================
-           BOUTONS
-        ========================= */
+.description {
+    text-align: left;
+    font-size: 29px;
+    font-weight: 800;
+    line-height: 1.25;
+    margin-top: 35px;
+    padding: 0 22px;
+}
 
-        .links-container {
-            width: 100%;
-            max-width: 380px;
-            margin-bottom: auto;
-        }
+/* BOUTONS CONTACT */
 
-        .link-card {
-            width: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background-color: var(--card-color);
-            color: var(--text-color);
-            text-decoration: none;
-            padding: 16px;
-            margin-bottom: 14px;
-            border-radius: 12px;
-            font-weight: 600;
-            font-size: 16px;
-            border: 1px solid #2a2a3a;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-            transition: all 0.2s ease-in-out;
-            cursor: pointer;
-        }
+.contact-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    margin-top: 20px;
+}
 
-        .link-card:hover {
-            transform: translateY(-2px);
-            border-color: var(--red-color);
-            background-color: #222230;
-            box-shadow: 0 6px 20px rgba(205, 33, 42, 0.15);
-        }
+.email-button,
+.whatsapp-button {
+    width: 190px;
+    height: 51px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    color: white;
+    font-size: 20px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: opacity .2s;
+}
 
-        .icon {
-            margin-right: 12px;
-            font-size: 20px;
-        }
+.email-button {
+    background: #d90000;
+}
 
-        /* =========================
-           AIDE SOUS LE BOUTON
-        ========================= */
+.whatsapp-button {
+    background: #65cb7b;
+}
 
-        .browser-help {
-            display: none;
-            width: 100%;
-            margin: 5px auto 16px;
-            padding: 16px 15px;
-            background: linear-gradient(
-                135deg,
-                rgba(205, 33, 42, 0.16),
-                rgba(0, 140, 69, 0.10)
-            );
-            border: 1px solid rgba(205, 33, 42, 0.35);
-            border-radius: 14px;
-            text-align: center;
-            animation: fadeIn 0.5s ease;
-        }
+.email-button:hover,
+.whatsapp-button:hover {
+    opacity: .85;
+}
 
-        .browser-help.show {
-            display: block;
-        }
+.icon {
+    font-size: 28px;
+    line-height: 1;
+}
 
-        .help-title {
-            color: #ffffff;
-            font-size: 15px;
-            font-weight: 700;
-            margin-bottom: 7px;
-        }
+/* RESPONSIVE MOBILE */
 
-        .help-text {
-            color: #d1d5db;
-            font-size: 13px;
-            line-height: 1.5;
-            margin: 0;
-        }
+@media (max-width: 600px) {
 
-        .three-dots {
-            display: inline-block;
-            color: #ffffff;
-            background: #292936;
-            border-radius: 6px;
-            padding: 2px 7px;
-            font-weight: 800;
-            letter-spacing: 2px;
-            margin: 0 3px;
-        }
+    .container {
+        padding: 25px 16px;
+        min-height: 100vh;
+    }
 
-        /* =========================
-           FLÈCHE DANS LE MESSAGE
-        ========================= */
+    .profile-name {
+        font-size: 21px;
+    }
 
-        .arrow-area {
-            height: 50px;
-            position: relative;
-            margin-top: 3px;
-        }
+    .username {
+        font-size: 17px;
+    }
 
-        .arrow {
-            font-size: 40px;
-            color: var(--yellow);
-            line-height: 1;
-            display: inline-block;
-            transform: rotate(-25deg);
-            animation: bounceArrow 0.9s infinite alternate;
-            filter: drop-shadow(0 2px 5px rgba(255,204,0,0.35));
-        }
+    .profile-picture {
+        width: 115px;
+        height: 115px;
+        min-width: 115px;
+        padding: 7px;
+    }
 
-        .arrow-label {
-            position: absolute;
-            right: 15px;
-            top: 22px;
-            color: var(--yellow);
-            font-size: 11px;
-            font-weight: 700;
-            white-space: nowrap;
-        }
+    .statistics {
+        gap: 18px;
+        margin-top: 22px;
+    }
 
-        @keyframes bounceArrow {
-            from {
-                transform: translateY(0) rotate(-25deg);
-            }
-            to {
-                transform: translateY(-7px) rotate(-25deg);
-            }
-        }
+    .stat strong {
+        font-size: 22px;
+    }
 
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(-5px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
+    .stat span {
+        font-size: 15px;
+    }
 
-        /* =========================
-           COPIER EMAIL
-        ========================= */
+    .message-button {
+        width: 220px;
+        height: 60px;
+        font-size: 23px;
+        margin-top: 25px;
+    }
 
-        .copy-email {
-            background: transparent;
-            color: #9ca3af;
-            border: none;
-            font-size: 12px;
-            cursor: pointer;
-            padding: 8px 10px;
-            margin-top: -3px;
-            transition: color 0.2s ease;
-        }
+    .headline {
+        font-size: 24px;
+        margin-top: 10px;
+    }
 
-        .copy-email:hover {
-            color: #ffffff;
-        }
+    .audience {
+        font-size: 22px;
+        margin-top: 30px;
+        white-space: normal;
+    }
 
-        .copy-message {
-            display: none;
-            color: #34d399;
-            font-size: 12px;
-            font-weight: 600;
-            margin-top: 3px;
-        }
+    .description {
+        font-size: 21px;
+        margin-top: 30px;
+        padding: 0 8px;
+    }
 
-        .copy-message.show {
-            display: block;
-        }
+    .contact-buttons {
+        gap: 15px;
+        margin-top: 22px;
+    }
 
-        /* =========================
-           FOOTER
-        ========================= */
+    .email-button,
+    .whatsapp-button {
+        width: 47%;
+        height: 47px;
+        font-size: 15px;
+        gap: 5px;
+    }
 
-        footer {
-            width: 100%;
-            text-align: center;
-            padding: 20px 0;
-            font-size: 11px;
-            color: #555566;
-            letter-spacing: 0.5px;
-        }
-
-        /* =========================
-           DRAPEAU
-        ========================= */
-
-        .bottom-flag-bar {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 10px;
-            display: flex;
-        }
-
-        .bar-green {
-            width: 33.33%;
-            background-color: #008c45;
-        }
-
-        .bar-white {
-            width: 33.33%;
-            background-color: #f4f5f0;
-        }
-
-        .bar-red {
-            width: 33.33%;
-            background-color: #cd212a;
-        }
-
-        /* =========================
-           MOBILE
-        ========================= */
-
-        @media (max-width: 400px) {
-
-            body {
-                padding: 35px 16px 35px;
-            }
-
-            h1 {
-                font-size: 20px;
-            }
-
-            .flag-avatar {
-                width: 90px;
-                height: 90px;
-            }
-
-            .top-tiktok-hint {
-                right: 8px;
-            }
-
-            .top-hint-text {
-                font-size: 11px;
-            }
-        }
-    </style>
+    .icon {
+        font-size: 23px;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <!-- =====================================
-         INDICATION EN HAUT POUR TIKTOK
-    ====================================== -->
+<div class="container">
 
-    <div class="top-tiktok-hint" id="topTikTokHint">
+    <!-- PROFIL CREDITOEUROPA -->
 
-        <div class="top-hint-text">
-            Tocca i <span class="top-dots">•••</span>
-        </div>
+    <div class="profile">
 
-        <!-- Grande flèche qui pointe vers le haut -->
-        <span class="top-arrow">↑</span>
+        <div class="profile-info">
 
-    </div>
-
-
-    <!-- =====================================
-         AVATAR
-    ====================================== -->
-
-    <div class="flag-avatar">
-        <div class="flag-green"></div>
-        <div class="flag-white"></div>
-        <div class="flag-red"></div>
-    </div>
-
-
-    <!-- =====================================
-         NOM + BADGE
-    ====================================== -->
-
-    <div class="name-container">
-
-        <h1>@Raffaele Santabarbara</h1>
-
-        <svg
-            class="verified-badge"
-            viewBox="0 0 24 24"
-            aria-label="Verificato"
-        >
-            <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l1.41 1.42L10 17z"/>
-        </svg>
-
-    </div>
-
-
-    <div class="tag">
-        CreditoEuropa
-    </div>
-
-
-    <p>
-        FINANZIAMENTO SENZA BUSTA PAGA
-        <br><br>
-        Molto Sicuro, Affidabile e Completamente Trasparente
-        <br><br>
-        Maggiori informazioni via e-mail.
-    </p>
-
-
-    <!-- =====================================
-         BOUTONS
-    ====================================== -->
-
-    <div class="links-container">
-
-        <!-- BOUTON EMAIL -->
-
-        <a
-            href="mailto:creditoeuropa.it@gmail.com?subject=Contatto%20da%20TikTok"
-            class="link-card"
-            id="emailButton"
-        >
-            <span class="icon">✉️</span>
-            Invia un'E-mail
-        </a>
-
-
-        <!-- =====================================
-             MESSAGE D'AIDE
-        ====================================== -->
-
-        <div
-            class="browser-help"
-            id="browserHelp"
-        >
-
-            <div class="help-title">
-                ⚠️ L'e-mail non si apre?
+            <div class="profile-name">
+                Marco Valentino Mosca
             </div>
 
-            <p class="help-text">
+            <div class="username">
+                @credito_europa
+            </div>
 
-                Se stai usando TikTok, tocca i
+            <!-- STATISTIQUES -->
 
-                <span class="three-dots">
-                    •••
-                </span>
+            <div class="statistics">
 
-                in alto e scegli
+                <div class="stat">
+                    <strong>0</strong>
+                    <span>Seguiti</span>
+                </div>
 
-                <strong>
-                    « Apri nel browser »
-                </strong>.
+                <div class="stat">
+                    <strong>589.478</strong>
+                    <span>Follower</span>
+                </div>
 
-            </p>
-
-
-            <!-- Flèche supplémentaire -->
-
-            <div class="arrow-area">
-
-                <span class="arrow">
-                    ↗
-                </span>
-
-                <span class="arrow-label">
-                    Tocca i tre punti in alto
-                </span>
+                <div class="stat">
+                    <strong>16,5 mln</strong>
+                    <span>Mi piace</span>
+                </div>
 
             </div>
 
         </div>
 
+        <!-- DRAPEAU ITALIEN ROND -->
 
-        <!-- =====================================
-             COPIER EMAIL
-        ====================================== -->
+        <div class="profile-picture">
 
-        <button
-            type="button"
-            class="link-card"
-            id="copyButton"
-        >
-            <span class="icon">📋</span>
-            Copia indirizzo e-mail
-        </button>
+            <div class="italian-flag">
+                <span class="flag-green"></span>
+                <span class="flag-white"></span>
+                <span class="flag-red"></span>
+            </div>
 
-
-        <div
-            class="copy-message"
-            id="copyMessage"
-        >
-            ✓ Indirizzo e-mail copiato!
         </div>
 
     </div>
 
+    <!-- BOUTON MESSAGE -->
 
-    <!-- =====================================
-         FOOTER
-    ====================================== -->
+    <a class="message-button"
+       href="mailto:creditoeuropa.it@gmail.com?subject=Contatto%20da%20TikTok">
 
-    <footer>
-        &copy; 2026 @CreditoEuropa. Tutti i diritti riservati.
-    </footer>
+        Messaggio
 
+    </a>
 
-    <!-- =====================================
-         DRAPEAU ITALIEN
-    ====================================== -->
+    <!-- INFORMATIONS -->
 
-    <div class="bottom-flag-bar">
+    <div class="content">
 
-        <div class="bar-green"></div>
-        <div class="bar-white"></div>
-        <div class="bar-red"></div>
+        <h1 class="headline">
+            FINANZIAMENTO SENZA BUSTA<br>
+            PAGA
+        </h1>
+
+        <h2 class="audience">
+            STUDENTI - PRIVATI - AZIENDE
+        </h2>
+
+        <p class="description">
+            Clicca su E-mail o WhatsApp per
+            maggiori informazioni
+        </p>
+
+        <!-- BOUTONS CONTACT -->
+
+        <div class="contact-buttons">
+
+            <a class="email-button"
+               href="mailto:creditoeuropa.it@gmail.com?subject=Contatto%20da%20TikTok">
+
+                <span class="icon">✉</span>
+                <span>E-MAIL</span>
+
+            </a>
+
+            <a class="whatsapp-button"
+               href="https://wa.me/message/AUJDNGBJOYZTP1"
+               target="_blank"
+               rel="noopener">
+
+                <span class="icon">☏</span>
+                <span>WHATSAPP</span>
+
+            </a>
+
+        </div>
 
     </div>
 
-
-    <!-- =====================================
-         JAVASCRIPT
-    ====================================== -->
-
-    <script>
-
-        const email = "creditoeuropa.it@gmail.com";
-
-        const emailButton =
-            document.getElementById("emailButton");
-
-        const browserHelp =
-            document.getElementById("browserHelp");
-
-        const copyButton =
-            document.getElementById("copyButton");
-
-        const copyMessage =
-            document.getElementById("copyMessage");
-
-        const topTikTokHint =
-            document.getElementById("topTikTokHint");
-
-
-        /* =====================================
-           DETECTION TIKTOK
-        ====================================== */
-
-        const userAgent =
-            navigator.userAgent.toLowerCase();
-
-        const isTikTok =
-            userAgent.includes("tiktok") ||
-            userAgent.includes("musical_ly");
-
-
-        /*
-         * Si la page est ouverte dans TikTok,
-         * afficher immédiatement la flèche du haut
-         * et le message d'aide.
-         */
-
-        if (isTikTok) {
-
-            topTikTokHint.classList.add("show");
-
-            browserHelp.classList.add("show");
-
-        }
-
-
-        /* =====================================
-           CLICK EMAIL
-        ====================================== */
-
-        emailButton.addEventListener(
-            "click",
-            function() {
-
-                if (isTikTok) {
-
-                    setTimeout(
-                        function() {
-
-                            browserHelp.classList.add("show");
-
-                            topTikTokHint.classList.add("show");
-
-                        },
-                        700
-                    );
-
-                }
-
-            }
-        );
-
-
-        /* =====================================
-           COPIER EMAIL
-        ====================================== */
-
-        copyButton.addEventListener(
-            "click",
-            async function() {
-
-                try {
-
-                    await navigator.clipboard.writeText(email);
-
-                    copyMessage.textContent =
-                        "✓ Indirizzo e-mail copiato!";
-
-                    copyMessage.classList.add("show");
-
-
-                    setTimeout(
-                        function() {
-
-                            copyMessage.classList.remove("show");
-
-                        },
-                        3000
-                    );
-
-                }
-
-                catch (error) {
-
-                    /*
-                     * Solution de secours
-                     */
-
-                    const textArea =
-                        document.createElement("textarea");
-
-                    textArea.value = email;
-
-                    textArea.style.position = "fixed";
-                    textArea.style.opacity = "0";
-
-                    document.body.appendChild(textArea);
-
-                    textArea.select();
-
-                    document.execCommand("copy");
-
-                    document.body.removeChild(textArea);
-
-
-                    copyMessage.textContent =
-                        "✓ Indirizzo e-mail copiato!";
-
-                    copyMessage.classList.add("show");
-
-
-                    setTimeout(
-                        function() {
-
-                            copyMessage.classList.remove("show");
-
-                        },
-                        3000
-                    );
-
-                }
-
-            }
-        );
-
-    </script>
+</div>
 
 </body>
 </html>
