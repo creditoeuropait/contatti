@@ -1,407 +1,265 @@
-
 <!DOCTYPE html>
 <html lang="it">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>CreditoEuropa | Finanziamenti</title>
-
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    background: #ffffff;
-    color: #080808;
-    font-family: Arial, Helvetica, sans-serif;
-}
-
-.container {
-    width: 100%;
-    max-width: 757px;
-    min-height: 698px;
-    margin: auto;
-    padding: 44px 25px 20px;
-}
-
-/* PROFILO */
-
-.profile {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-}
-
-.profile-info {
-    flex: 1;
-    min-width: 0;
-}
-
-.profile-name {
-    font-size: 31px;
-    font-weight: 700;
-    line-height: 1.2;
-}
-
-.username {
-    color: #888;
-    font-size: 24px;
-    margin-top: 6px;
-}
-
-/* DRAPEAU ITALIEN CIRCULAIRE */
-
-.profile-picture {
-    width: 194px;
-    height: 194px;
-    min-width: 194px;
-    border-radius: 50%;
-    border: 1px solid #ddd;
-    padding: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: white;
-}
-
-.italian-flag {
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    overflow: hidden;
-    display: flex;
-    border: 3px solid #e5e5e5;
-}
-
-.italian-flag span {
-    width: 33.3333%;
-    height: 100%;
-}
-
-.flag-green {
-    background: #009246;
-}
-
-.flag-white {
-    background: #ffffff;
-}
-
-.flag-red {
-    background: #ce2b37;
-}
-
-/* STATISTIQUES */
-
-.statistics {
-    display: flex;
-    gap: 18px;
-    margin-top: 28px;
-    align-items: center;
-    flex-wrap: wrap;
-}
-
-.stat strong {
-    display: block;
-    font-size: 21px;
-    font-weight: 700;
-    white-space: nowrap;
-}
-
-.stat span {
-    display: block;
-    font-size: 23px;
-    color: #888;
-    margin-top: 2px;
-}
-
-/* BOUTON MESSAGE */
-
-.message-button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 180px;
-    height: 49px;
-    border-radius: 50px;
-    background: #f0f0f0;
-    color: #000;
-    font-size: 23px;
-    font-weight: 500;
-    text-decoration: none;
-    margin: 10px 0 0 3px;
-}
-
-/* CONTENU PRINCIPAL */
-
-.content {
-    text-align: left;
-    padding: 0 10px;
-}
-
-.headline {
-    font-size: 22px;
-    font-weight: 500;
-    line-height: 1.15;
-    margin-top: 4px;
-    text-transform: uppercase;
-}
-
-.audience {
-    font-size: 22px;
-    font-weight: 700;
-    margin-top: 10px;
-    text-transform: uppercase;
-    white-space: nowrap;
-}
-
-.description {
-    text-align: left;
-    font-size: 20px;
-    font-weight: 500;
-    line-height: 1.25;
-    margin-top: 20px;
-    padding: 0 2px;
-}
-
-/* BOUTONS CONTACT */
-
-.contact-buttons {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 40px;
-    margin-top: 20px;
-}
-
-.email-button,
-.whatsapp-button {
-    width: 190px;
-    height: 51px;
-    border-radius: 12px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 9px;
-    color: white;
-    font-size: 20px;
-    font-weight: 800;
-    text-decoration: none;
-    transition: opacity .2s;
-}
-
-.email-button {
-    background: #d90000;
-}
-
-.whatsapp-button {
-    background: #65cb7b;
-}
-
-.email-button:hover,
-.whatsapp-button:hover {
-    opacity: .85;
-}
-
-.icon {
-    font-size: 28px;
-    line-height: 1;
-}
-
-/* RESPONSIVE MOBILE */
-
-@media (max-width: 600px) {
-
-    .container {
-        padding: 25px 16px;
-        min-height: 100vh;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Profilo ufficiale di Marco Valentino Mosca">
+  <title>Marco Valentino Mosca — Profilo</title>
+  <style>
+    :root {
+      --green: #009246;
+      --white: #ffffff;
+      --red: #ce2b37;
+      --text: #090909;
+      --muted: #888888;
+      --whatsapp: #65c978;
     }
 
-    .profile-name {
-        font-size: 21px;
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #fff;
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
     }
 
-    .username {
-        font-size: 17px;
+    .profile {
+      width: min(100%, 790px);
+      margin: 0 auto;
+      padding: 32px 26px 40px;
     }
 
-    .profile-picture {
-        width: 115px;
-        height: 115px;
-        min-width: 115px;
-        padding: 7px;
+    .top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 22px;
     }
 
-    .statistics {
-        gap: 18px;
-        margin-top: 22px;
+    .identity {
+      min-width: 0;
+      flex: 1;
+      padding-top: 8px;
+    }
+
+    h1 {
+      margin: 0 0 5px;
+      font-size: clamp(24px, 4.1vw, 32px);
+      line-height: 1.15;
+      font-weight: 700;
+      letter-spacing: -.45px;
+    }
+
+    .handle {
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(19px, 3.3vw, 25px);
+      letter-spacing: .15px;
+    }
+
+    .flag-wrap {
+      width: clamp(150px, 31vw, 230px);
+      aspect-ratio: 1;
+      flex: 0 0 auto;
+      border: 1px solid #dedede;
+      border-radius: 50%;
+      padding: 15px;
+      margin: -16px -12px 0 0;
+    }
+
+    .flag {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      overflow: hidden;
+      border: 3px solid #e4e4e4;
+      border-radius: 50%;
+      box-shadow: 0 0 0 1px rgba(0,0,0,.02);
+    }
+
+    .flag span:nth-child(1) { background: var(--green); }
+    .flag span:nth-child(2) { background: var(--white); }
+    .flag span:nth-child(3) { background: var(--red); }
+
+    .stats {
+      display: flex;
+      align-items: flex-start;
+      gap: clamp(22px, 5.5vw, 43px);
+      margin-top: 34px;
     }
 
     .stat strong {
-        font-size: 22px;
+      display: block;
+      font-size: clamp(27px, 4.5vw, 35px);
+      line-height: 1.08;
+      font-weight: 700;
+      white-space: nowrap;
     }
 
     .stat span {
-        font-size: 15px;
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: clamp(18px, 3.2vw, 24px);
+      line-height: 1.15;
     }
 
-    .message-button {
-        width: 220px;
-        height: 60px;
-        font-size: 23px;
-        margin-top: 25px;
+    .message {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 164px;
+      min-height: 54px;
+      margin-top: 25px;
+      padding: 12px 28px;
+      border: 0;
+      border-radius: 28px;
+      background: #f0f0f0;
+      color: #111;
+      font-size: 18px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background .2s, transform .2s;
     }
 
-    .headline {
-        font-size: 24px;
-        margin-top: 10px;
+    .message:hover { background: #e5e5e5; transform: translateY(-1px); }
+
+    .bio {
+      margin: 20px 2px 0;
+      max-width: 700px;
+      font-size: clamp(19px, 3.5vw, 25px);
+      line-height: 1.28;
+      letter-spacing: .05px;
     }
 
-    .audience {
-        font-size: 22px;
-        margin-top: 30px;
-        white-space: normal;
+    .book-link {
+      color: inherit;
+      text-decoration: none;
     }
 
-    .description {
-        font-size: 21px;
-        margin-top: 30px;
-        padding: 0 8px;
+    .book-link:hover { text-decoration: underline; }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      margin: 32px 8px 0;
     }
 
-    .contact-buttons {
-        gap: 15px;
-        margin-top: 22px;
+    .action {
+      width: 190px;
+      min-height: 52px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      border-radius: 13px;
+      color: #fff;
+      font-size: 20px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: filter .2s, transform .2s;
     }
 
-    .email-button,
-    .whatsapp-button {
-        width: 47%;
-        height: 47px;
-        font-size: 15px;
-        gap: 5px;
+    .action:hover { filter: brightness(.94); transform: translateY(-2px); }
+    .email { background: #c90008; }
+    .whatsapp { background: var(--whatsapp); }
+
+    .action svg {
+      width: 31px;
+      height: 31px;
+      flex: 0 0 auto;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
-    .icon {
-        font-size: 23px;
+    @media (max-width: 520px) {
+      .profile { padding: 25px 20px 32px; }
+      .top { gap: 10px; }
+      .identity { padding-top: 3px; }
+      .flag-wrap { width: 112px; padding: 8px; margin: -7px -7px 0 0; }
+      .flag { border-width: 2px; }
+      .stats { gap: 18px; margin-top: 28px; }
+      .stat strong { font-size: clamp(21px, 6vw, 29px); }
+      .stat span { font-size: clamp(15px, 4vw, 19px); }
+      .message { margin-top: 20px; min-height: 48px; }
+      .bio { margin-top: 20px; }
+      .actions { gap: 14px; margin: 26px 0 0; }
+      .action { width: min(100%, 185px); font-size: 17px; }
     }
-}
-</style>
+
+    @media (max-width: 360px) {
+      .flag-wrap { width: 90px; }
+      .stats { gap: 12px; }
+      .stat strong { font-size: 20px; }
+      .stat span { font-size: 14px; }
+      .action { width: 100%; }
+    }
+  </style>
 </head>
-
 <body>
+  <main class="profile">
+    <section class="top" aria-label="Profilo">
+      <div class="identity">
+        <h1>Marco Valentino Mosca</h1>
+        <p class="handle">@vannacciroberto</p>
 
-<div class="container">
-
-    <!-- PROFIL CREDITOEUROPA -->
-
-    <div class="profile">
-
-        <div class="profile-info">
-
-            <div class="profile-name">
-                Marco Valentino Mosca
-            </div>
-
-            <div class="username">
-                @credito_europa
-            </div>
-
-            <!-- STATISTIQUES -->
-
-            <div class="statistics">
-
-                <div class="stat">
-                    <strong>0</strong>
-                    <span>Seguiti</span>
-                </div>
-
-                <div class="stat">
-                    <strong>589.478</strong>
-                    <span>Follower</span>
-                </div>
-
-                <div class="stat">
-                    <strong>16,5 mln</strong>
-                    <span>Mi piace</span>
-                </div>
-
-            </div>
-
+        <div class="stats" aria-label="Statistiche del profilo">
+          <div class="stat">
+            <strong>7</strong>
+            <span>Seguiti</span>
+          </div>
+          <div class="stat">
+            <strong>551.808</strong>
+            <span>Follower</span>
+          </div>
+          <div class="stat">
+            <strong>16,5 mln</strong>
+            <span>Mi piace</span>
+          </div>
         </div>
 
-        <!-- DRAPEAU ITALIEN ROND -->
+        <a class="message" href="mailto:info@example.com">Messaggio</a>
+      </div>
 
-        <div class="profile-picture">
+      <div class="flag-wrap" role="img" aria-label="Bandiera italiana">
+        <div class="flag"><span></span><span></span><span></span></div>
+      </div>
+    </section>
 
-            <div class="italian-flag">
-                <span class="flag-green"></span>
-                <span class="flag-white"></span>
-                <span class="flag-red"></span>
-            </div>
+    <p class="bio">
+      Presidente di Futuro Nazionale, eurodeputato.<br>
+      «Remigrazione. Manuale di sopravvivenza»<br>
+      acquista ora il mio nuovo libro<a class="book-link" href="#" aria-label="Scopri il libro">↩️</a>
+    </p>
 
-        </div>
+    <nav class="actions" aria-label="Contatti">
+      <a class="action email" href="mailto:creditoeuropa.it@gmail.com?subject=Contatto%20da%20TikTok">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="3" y="10" width="26" height="18" rx="2"></rect>
+          <path d="M4 12 16 21 28 12"></path>
+          <path d="M10 10V5l6-3 6 3v5"></path>
+          <circle cx="16" cy="10" r="4"></circle>
+          <path d="M8 28l5-5m11 5-5-5"></path>
+        </svg>
+        <span>E-MAIL</span>
+      </a>
 
-    </div>
-
-    <!-- BOUTON MESSAGE -->
-
-    <a class="message-button"
-       href="mailto:creditoeuropa.it@gmail.com?subject=Contatto%20da%20TikTok">
-
-        Messaggio
-
-    </a>
-
-    <!-- INFORMATIONS -->
-
-    <div class="content">
-
-        <h1 class="headline">
-            FINANZIAMENTO SENZA BUSTA<br>
-            PAGA
-        </h1>
-
-        <h2 class="audience">
-            STUDENTI - PRIVATI - AZIENDE
-        </h2>
-
-        <p class="description">
-            Clicca su E-mail o WhatsApp per
-            maggiori informazioni
-        </p>
-
-        <!-- BOUTONS CONTACT -->
-
-        <div class="contact-buttons">
-
-            <a class="email-button"
-               href="mailto:creditoeuropa.it@gmail.com?subject=Contatto%20da%20TikTok">
-
-                <span class="icon">✉</span>
-                <span>E-MAIL</span>
-
-            </a>
-
-            <a class="whatsapp-button"
-               href="https://wa.me/message/AUJDNGBJOYZTP1"
-               target="_blank"
-               rel="noopener">
-
-                <span class="icon">☏</span>
-                <span>WHATSAPP</span>
-
-            </a>
-
-        </div>
-
-    </div>
-
-</div>
-
+      <a class="action whatsapp" href="https://wa.me/message/AUJDNGBJOYZTP1" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M26.5 15.5a11 11 0 0 1-16.2 9.7L4 27l1.8-6A11 11 0 1 1 26.5 15.5Z"></path>
+          <path d="M11 10.5c.4-.8 1-.8 1.5-.8.3 0 .6 0 .8.6l1.1 2.5c.1.3.1.6-.1.9l-.8 1c-.2.2-.2.5 0 .8.8 1.4 2 2.5 3.4 3.2.3.2.6.1.8-.1l1.1-1.3c.2-.3.5-.3.8-.2l2.4 1.1c.4.2.6.4.6.7 0 .5-.3 1.6-1 2.1-.7.6-1.6.9-2.5.8-1.1-.1-2.7-.6-4.7-2-2.3-1.6-3.8-3.8-4.2-5.1-.5-1.3-.4-2.9.8-4.2Z"></path>
+        </svg>
+        <span>WHATSAPP</span>
+      </a>
+    </nav>
+  </main>
 </body>
 </html>
